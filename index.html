@@ -1,0 +1,93 @@
+<link href="https://fonts.cdnfonts.com/css/script-mt" rel="stylesheet">
+                
+
+<div class="toppi">
+    <div class="bild">
+ <img src="./assets/cat.JPG" alt="Fairy Cat" width="267" height="215">   
+</div>
+    
+    <div class="schrift">
+        <p> How to make this <br> about me dot com</p>
+    </div>
+    
+<div class="drücki">
+  <button class="stern-button">New entry!</button>
+</div>
+    
+</div>
+
+<div id="confessions" style="background: white; color: blue; font-size: 20px;">
+  <ol style="
+
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 20px;
+    padding: 0 1rem 0 2.5rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+  "></ol>
+</div>
+
+<style>
+   @font-face {
+  font-family: 'PixeloidSans';
+  src: url('./assets/PixeloidSans-Bild.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+} 
+    
+.schrift {
+    font-family: 'ScriptMTBold', sans-serif;
+    font-weight: 790;
+    color: #e42396;
+    font-size: 60px;
+  }
+    
+ .stern-button {
+  width: 250px;
+  height: 250px;
+  border: none;
+  background: url('./assets/stern.PNG') center / contain no-repeat;
+  background-color: transparent;
+  color: #ffffff;
+  font-family: 'PixeloidSans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  
+}
+
+  #confessions li {
+    margin-bottom: 10px;
+  }
+.toppi{
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding-bottom: 10px;
+    
+    
+        
+    }
+
+    
+</style>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script>
+  $(document).ready(function () {
+    var SPREADSHEET_ID = "1FdFBfVYcqvdzdsqA_MbMgoBj5qUV-Ut9tYVmezBTR7k";
+    var TAB_NAME = "Antworten";
+    var url = "https://opensheet.elk.sh/" + SPREADSHEET_ID + "/" + TAB_NAME;
+    var $list = $("#confessions ol");
+
+    $.getJSON(url, function (data) {
+      data.forEach(function (entry) {
+        $("<li>").text(entry.Answer).appendTo($list);
+      });
+    });
+  });
+</script>
