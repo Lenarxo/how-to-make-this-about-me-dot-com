@@ -1,22 +1,30 @@
 <link href="https://fonts.cdnfonts.com/css/script-mt" rel="stylesheet">
                 
-
+<div class="toppi-top">
 <div class="toppi">
     <div class="bild">
  <img src="./assets/cat.JPG" alt="Fairy Cat" width="267" height="215">   
 </div>
     
-    <div class="schrift">
-        <p> How to make this <br> about me dot com</p>
-    </div>
+    
     
 <div class="drücki">
   <button class="stern-button">New entry!</button>
 </div>
     
+    <div class="bild2">
+ <img src="./assets/fish.JPG" alt="Fairy Cat fish" width="267" height="215">   
+</div>
+    
 </div>
 
-<div id="confessions" style="background: white; color: blue; font-size: 20px;">
+<div class="schrift">
+        <p> How to make this about me dot com</p>
+    </div>
+</div>
+
+
+<div id="confessions">
   <ol style="
 
     width: fit-content;
@@ -26,6 +34,11 @@
     padding: 0 1rem 0 2.5rem;
     text-align: left;
     overflow-wrap: anywhere;
+    background-color: #ffe4f3;
+  color: #e42396;
+  font-family: 'PixeloidSans', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
   "></ol>
 </div>
 
@@ -39,10 +52,14 @@
 } 
     
 .schrift {
-    font-family: 'ScriptMTBold', sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-weight: 790;
     color: #e42396;
-    font-size: 60px;
+    font-size: 39px;
+    transform: translateY(-40px);
+    z-index: 10;
+    display: flex;
+    justify-content: center
   }
     
  .stern-button {
@@ -73,6 +90,42 @@
         
     }
 
+    
+    
+body {
+  background-color: #ffe4f3;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255,255,255,0.5) 0.8px, transparent 1.2px),
+    radial-gradient(circle, rgba(255,255,255,0.85) 1.2px, transparent 1.8px);
+  background-size:
+    40px 40px,
+    55px 55px,
+    30px 30px,
+    70px 70px;
+  background-position:
+    0 0,
+    20px 30px,
+    10px 15px,
+    40px 5px;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
     
 </style>
 
